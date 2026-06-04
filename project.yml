@@ -63,6 +63,12 @@ targets:
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
         DEVELOPMENT_ASSET_PATHS: '"AeroSnapEU/Preview Content"'
+        # Code signing — simulator-only until Apple Developer cert acquired (~2026-06-30).
+        # CODE_SIGNING_ALLOWED NO lets Cmd-R on simulator work without a real cert/profile.
+        # Remove these 3 lines when the Development cert + profile land.
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
 
   AeroSnapEUTests:
     type: bundle.unit-test
