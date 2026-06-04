@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Synthetic fixture for PoC. NOT the real EASA Easy Access Rules XML.
+  Used by extract_easa_rules.py to validate the JSONL → SQLite → iOS
+  Repository path end-to-end before the real EASA fetch lands.
+
+  Two sections — 145.A.50 (CRS) and 145.A.42 (Components) — chosen
+  because they're the most-cited Part-145 sections in line maintenance.
+  Body / AMC / GM text below is paraphrased reference language, not
+  the EASA controlled document. Replace with real EASA XML in Stage 2.
+-->
+<easy-access-rules
+    regulation_root="EU 1321/2014"
+    part_code="Part-145"
+    amendment_version="Issue 2, Revision 8 (illustrative)"
+    last_amended="2024-01-01"
+    pdf_url="https://www.easa.europa.eu/en/document-library/easy-access-rules">
+
+  <section section_id="145.A.50" subpart="A">
+    <heading>Certificate of Release to Service</heading>
+    <body>A certificate of release to service shall be issued by appropriately authorised certifying staff on behalf of the organisation when it has been verified that all maintenance ordered has been properly carried out by the organisation in accordance with the procedures specified in point 145.A.70, taking into account the availability and use of the maintenance data specified in point 145.A.45 and that there are no non-compliances which are known to endanger flight safety.</body>
+    <amc>AMC1 145.A.50(a) — Certificate of release to service should include, as a minimum: details of the maintenance carried out; date such maintenance was completed; identity of the organisation; identity of the certifying staff; reference to the work order; aircraft identification (or, where applicable, component identification).</amc>
+    <gm>GM1 145.A.50(a) — The certifying staff issuing the CRS shall ensure that the relevant tasks have been performed in compliance with the applicable maintenance data. CRS issuance is the certifying privilege specifically granted under Part-66, scoped to the staff member's category (A, B1, B2, B3, C, L) and any company-specific authorisation.</gm>
+  </section>
+
+  <section section_id="145.A.42" subpart="A">
+    <heading>Components</heading>
+    <body>Components shall be classified into the following categories: (1) components in a satisfactory condition, released on an EASA Form 1 or equivalent and marked in accordance with Subpart Q of Annex I (Part-21); (2) unserviceable components which shall be maintained in accordance with this Annex; (3) components classified as unsalvageable; (4) standard parts; (5) raw or consumable material.</body>
+    <amc>AMC1 145.A.42 — When classifying components, the organisation should establish procedures to ensure that components from a stricken aircraft, including those salvaged from major repairs, are accompanied by proper documentation linking them back to their original installation history.</amc>
+    <gm>GM1 145.A.42 — "Standard parts" are parts manufactured in complete compliance with an established industry or government-published specification (including design, manufacturing and uniform identification requirements) such that the part is identical regardless of the manufacturer.</gm>
+  </section>
+
+</easy-access-rules>

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Pipeline outputs — too large for git, regenerate via scripts
+data/*.jsonl
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+data/raw/
+data/cache/
+
+# Cached EASA downloads (re-fetched via extract_easa_rules.py --refresh)
+cache/

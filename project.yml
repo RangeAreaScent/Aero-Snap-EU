@@ -1,0 +1,95 @@
+# XcodeGen manifest for Aero Snap (EU) iOS.
+#
+# Generate the .xcodeproj with:
+#   brew install xcodegen   # if not already installed
+#   xcodegen generate
+#
+# Then open AeroSnapEU.xcodeproj in Xcode (≥ 16) and Run on iPhone 17 simulator
+# (per SNAP_SERIES_GUIDE §5 "Local dev conventions").
+#
+# Bundle id is locked at scaffold per §4 "Scaffold-time gate".
+# Sister of Aero Snap (US/FAA); bundle id pattern com.ryan.<name>snap.<cc>
+# per playbook §4 (global naming).
+
+name: AeroSnapEU
+options:
+  bundleIdPrefix: com.ryan
+  deploymentTarget:
+    iOS: "26.5"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_LANGUAGE: en
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    GENERATE_INFOPLIST_FILE: YES
+
+targets:
+  AeroSnapEU:
+    type: application
+    platform: iOS
+    sources:
+      - path: AeroSnapEU
+        excludes:
+          - Preview Content
+        # XcodeGen sorts by extension — .swift → Compile, .sqlite/.json → Resources
+      - path: AeroSnapEU/Preview Content
+        buildPhase: none
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryan.aerosnap.eu
+        PRODUCT_NAME: "Aero Snap (EU)"
+        PRODUCT_MODULE_NAME: AeroSnapEU
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        TARGETED_DEVICE_FAMILY: "1,2"   # iPhone + iPad
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIRequiredDeviceCapabilities: arm64
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Ryan."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # Required so the asset catalog's AppIcon ships in the bundle
+        # and UIImage.appIcon (CFBundleIcons lookup) resolves to it.
+        INFOPLIST_KEY_CFBundleIconName: AppIcon
+        # Premium-theme alternate icons. Xcode auto-generates the
+        # CFBundleAlternateIcons Info.plist entries from this list, so
+        # UIApplication.setAlternateIconName(name) works for each.
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "AppIconSkyBlue AppIconPeachPink AppIconDeepCharcoal AppIconBlueberry"
+        SUPPORTS_MACCATALYST: NO
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        DEVELOPMENT_ASSET_PATHS: '"AeroSnapEU/Preview Content"'
+
+  AeroSnapEUTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AeroSnapEUTests
+    dependencies:
+      - target: AeroSnapEU
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryan.aerosnap.eu.tests
+        IPHONEOS_DEPLOYMENT_TARGET: "26.5"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Aero Snap (EU).app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Aero Snap (EU)"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  AeroSnapEU:
+    build:
+      targets:
+        AeroSnapEU: all
+        AeroSnapEUTests: [test]
+    run:
+      config: Debug
+      # Default destination — per playbook §5, all iOS testing uses iPhone 17.
+      # Override at runtime with: xcodebuild test -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest'
+    test:
+      config: Debug
+      targets:
+        - AeroSnapEUTests
