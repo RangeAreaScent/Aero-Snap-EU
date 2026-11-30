@@ -107,7 +107,7 @@ changes are extremely unlikely.
 
 ## Contact
 
-Questions or concerns: **dui0828@gmail.com**
+Questions or concerns: **support@doie.cc**
 
 ---
 

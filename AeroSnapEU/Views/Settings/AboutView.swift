@@ -353,8 +353,8 @@ struct AboutView: View {
 
     private var contactSection: some View {
         Section("Contact") {
-            Link(destination: URL(string: "mailto:dui0828@gmail.com")!) {
-                Label("dui0828@gmail.com", systemImage: "envelope.fill")
+            Link(destination: URL(string: "mailto:support@doie.cc")!) {
+                Label("support@doie.cc", systemImage: "envelope.fill")
             }
             Link(destination: URL(string: "https://github.com/RangeAreaScent/Aero-Snap-EU")!) {
                 Label("github.com/RangeAreaScent/Aero-Snap-EU", systemImage: "chevron.left.forwardslash.chevron.right")
